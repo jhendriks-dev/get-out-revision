@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Out: Revision Hub & Workbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .font-serif-title {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            letter-spacing: -0.02em;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-950 text-white sticky top-0 z-40 shadow-md border-b border-purple-500/40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-xl shadow-inner shrink-0">
+                    📷
+                </div>
+                <div>
+                    <h1 class="font-serif-title text-base sm:text-xl font-bold tracking-tight text-purple-400">Get Out (2017): Revision Hub</h1>
+                    <p class="text-xs text-slate-300">A Level Film Studies • Component 1 Section B: American Film Since 2005</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <input type="text" id="studentNameInput" oninput="saveStudentName(this.value)" placeholder="Your Name (for PDF)" 
+                    class="hidden sm:block bg-slate-900 border border-slate-700 text-white placeholder-slate-400 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 w-44">
+                <button onclick="downloadPDF()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition flex items-center gap-2">
+                    <span>📥</span> Download Revision PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Free Navigation Pills (All Unlocked) -->
+        <nav class="bg-slate-900/95 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 min-w-max" id="navTabs">
+                <!-- Populated by JS -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-purple-500/40 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <span class="text-purple-400 text-lg">✓</span>
+        <span id="toastMsg" class="text-sm font-medium">Saved</span>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <!-- Revision Guide Banner -->
+        <div class="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-r-xl mb-8 shadow-sm flex items-start gap-3">
+            <span class="text-xl mt-0.5">📚</span>
+            <div class="text-sm text-slate-700">
+                <strong class="text-slate-900 block mb-0.5">Independent Revision Guide:</strong>
+                All 6 revision sections are unlocked so you can revise at your own pace. Use the tabs above to explore Key Scene Analyses, Film Form, Spectatorship Theories, Alignment vs. Allegiance, Contexts, and Exam Practice. Any notes you type save automatically in your browser, and you can export them anytime using <strong>"Download Revision PDF"</strong>.
+            </div>
+        </div>
+
+        <!-- ================= SECTION 1: KEY SCENES & CHARACTERS ================= -->
+        <section id="step-0" class="lesson-step space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Key Sequences & Character Revision</h2>
+                <p class="text-slate-600 mb-6">Select any of the 6 core exam sequences below to review key timings, film form focus areas, and build your own Key Scene Analysis (KSA) revision notes.</p>
+
+                <!-- 6 Key Sequences Selector -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6" id="ksaButtonsGrid">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Active Key Sequence Card -->
+                <div id="ksaDisplayCard" class="bg-slate-950 text-white rounded-2xl p-6 mb-8 shadow-md border border-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Character & Cast Reference Grid -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h3 class="font-serif-title text-lg font-bold text-slate-900 mb-1">Key Characters & Cast Reference</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">Ensure accurate spelling of character and actor names in your exam essays:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Chris Washington</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Daniel Kaluuya</span>
+                            <p class="text-slate-600">Black photographer; observant, polite, uses "code-switching" to survive.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Rose Armitage</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Allison Williams</span>
+                            <p class="text-slate-600">Appears as Chris's liberal ally in Act 1; revealed as the Coagula recruiter.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Dean Armitage</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Bradley Whitford</span>
+                            <p class="text-slate-600">Neurosurgeon; performs the Coagula brain transplants; boasts about Obama.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Missy Armitage</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Catherine Keener</span>
+                            <p class="text-slate-600">Psychiatrist; weaponises domestic politeness (teacup & spoon) to hypnotise.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Jeremy Armitage</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Caleb Landry Jones</span>
+                            <p class="text-slate-600">Overtly aggressive brother; fetishises Chris's genetic physical strength.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Jim Hudson</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Stephen Root</span>
+                            <p class="text-slate-600">Blind art dealer who bids on Chris's body specifically to take his eyes.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Rod Williams</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">Lil Rel Howery</span>
+                            <p class="text-slate-600">TSA officer & loyal friend; voices the spectator's warnings and rescues Chris.</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block text-sm">Andre / Logan King</strong>
+                            <span class="text-purple-700 font-semibold block mb-1">LaKeith Stanfield</span>
+                            <p class="text-slate-600">Abducted in the opening; trapped in The Sunken Place until Chris's flash.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: FILM FORM & SYMBOLISM ================= -->
+        <section id="step-1" class="lesson-step hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Film Form, Aesthetics & Symbolism</h2>
+                <p class="text-slate-600 mb-6">Jordan Peele's aesthetic appears naturalistic on the surface, yet every micro-feature of film form carries symbolic meaning. Review the Eduqas Factsheet notes below and add your own sequence examples.</p>
+
+                <!-- Micro-Features Accordion/Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Cinematography</span>
+                        <h3 class="font-bold text-slate-900 text-base">Isolation & The Camera Lens</h3>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                            <li><strong>Central Framing:</strong> Medium shots increasingly frame Chris in the middle of a white suburban crowd, highlighting his nervous composure and isolation.</li>
+                            <li><strong>Chris's Camera & Flash:</strong> Photography is an emblem of Chris's autonomy and free vision. Looking through his viewfinder makes guests appear sinister, and the camera flash momentarily frees enslaved Black characters.</li>
+                            <li><strong>Shallow Depth of Field & POV:</strong> Locks the spectator into Chris's subjective anxiety.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Mise-en-scène & Aesthetics</span>
+                        <h3 class="font-bold text-slate-900 text-base">Symbolic Props & Plantation Design</h3>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                            <li><strong>Teacup & Silver Spoon:</strong> Surface symbol of middle-class civility, yet the tea industry was founded on violent colonialism in Southeast Asia.</li>
+                            <li><strong>The Stuffed Deer:</strong> Symbolises how the community wants to turn Chris into a hunted trophy; Chris re-appropriates it as a weapon of survival.</li>
+                            <li><strong>Plantation Manor & 'Bingo':</strong> The estate (with Black groundsman and housekeeper) mirrors a slave plantation, culminating in a silent slave auction.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Editing</span>
+                        <h3 class="font-bold text-slate-900 text-base">Dramatic Irony & Linger Cuts</h3>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                            <li><strong>Shot-Reverse-Shot:</strong> Contrasts Chris's polite attempts to laugh off microaggressions with the guests' intrusive stares.</li>
+                            <li><strong>Unsettling Cutaways:</strong> Rapid or lingering cutaways to strange behaviours (Walter sprinting at night, Georgina crying while smiling) create dramatic irony—warning the spectator before Chris fully realises the danger.</li>
+                            <li><strong>Lingering Takes:</strong> Lengthening shots during the "Where are the keys?" sequence escalates panic.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Sound & Performance</span>
+                        <h3 class="font-bold text-slate-900 text-base">Microaggressions, Leitmotifs & Code-Switching</h3>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                            <li><strong>'Sikiliza Kwa Wahenga':</strong> Swahili for <em>"Listen to the ancestors"</em>—a haunting non-diegetic vocal chant acting as a spiritual warning.</li>
+                            <li><strong>The Sunken Place Soundscape:</strong> Amplified diegetic spoon-tapping shifts into screeching string dissonance, followed by near-silence and low bass thrum—representing psychological paralysis.</li>
+                            <li><strong>Kaluuya's Double Role:</strong> Balances "fish-out-of-water" dread with strategic "code-switching" to avoid seeming threatening.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Revision Consolidation Table -->
+                <h3 class="font-serif-title text-lg font-bold text-slate-900 mb-3">Self-Check: Film Form & Meaning Summary Table</h3>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-white text-xs uppercase tracking-wider">
+                                <th class="p-3.5 w-1/4">Film Form Motif</th>
+                                <th class="p-3.5 w-3/8">Sequence & Technical Detail</th>
+                                <th class="p-3.5 w-3/8">Symbolic Meaning & Spectator Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationTableBody" class="divide-y divide-slate-200 text-sm bg-white">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: SPECTATORSHIP THEORIES ================= -->
+        <section id="step-2" class="lesson-step hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Spectatorship: Passive vs. Active Audience Theories</h2>
+                <p class="text-slate-600 mb-6">Exam Board Tip: <em>Avoid simply "downloading" abstract theory. Instead, embed spectatorship concepts smoothly to explain how Peele's film form positions different viewers.</em></p>
+
+                <!-- Passive vs Active Side-by-Side Comparison -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Passive Theories -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">Passive Audience Theories</span>
+                            <span class="text-xs text-slate-400">Constructed / Guided Response</span>
+                        </div>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">Christian Metz — The Cinema Screen as a 'Mirror'</strong>
+                                <p class="text-slate-300">Because the spectator is focused entirely on the screen in a darkened room, we identify with an idealised protagonist and adopt their perspective as our own.</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">Laura Mulvey — Voyeurism & The 'Male Gaze'</strong>
+                                <p class="text-slate-300">The darkness of the cinema creates privacy and alleviates guilt over voyeuristic watching. Mulvey argued mainstream cinema is structured around a patriarchal gaze (which Peele subverts through Chris's camera and the guests' objectifying stares).</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">The Hypodermic Syringe Model</strong>
+                                <p class="text-slate-300">Suggests powerful media techniques inject an immediate, uniform emotional reaction directly into a passive spectator (e.g., visceral dread during The Sunken Place).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Theories -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider">Active Audience Theories</span>
+                            <span class="text-xs text-slate-400">Decoding & Cultural Positioning</span>
+                        </div>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">Stuart Hall — Reception Theory (Encoding / Decoding)</strong>
+                                <p class="text-slate-300">Audiences actively decode films into <strong>Dominant</strong> (accepting the filmmaker's message), <strong>Negotiated</strong> (partially accepting/adapting based on personal background), or <strong>Oppositional</strong> readings.</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">David Chandler — Types of 'Gaze'</strong>
+                                <p class="text-slate-300">Identifies how gaze is constructed via the <strong>camera's gaze</strong>, <strong>intra-diegetic gaze</strong> (characters staring directly into the lens at the Garden Party), and <strong>text-within-a-text</strong> (Chris's photographs).</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-purple-400 block mb-1">Blumler & Katz / Multiple Spectating Selves</strong>
+                                <p class="text-slate-300">Viewers actively select films for gratifications (information, personal identification, entertainment) and watch through overlapping social, cultural, and private selves.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Theory Application Cards (Slides 7 & 8 from Deck 04) -->
+                <div class="bg-purple-50/70 rounded-2xl p-6 border border-purple-200 mb-6 space-y-4">
+                    <h3 class="font-serif-title text-lg font-bold text-slate-900">Model Theory Applications (From Class Notes)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="bg-white p-4 rounded-xl border border-purple-200">
+                            <span class="text-xs font-bold uppercase text-blue-700 block mb-1">Applying Passive Theory (Metz / Hypodermic)</span>
+                            <p class="text-slate-700 leading-relaxed">During <em>The Sunken Place</em>, Peele pairs a sustained extreme close-up on Chris's tear-streaked face with a high-angle tracking shot pulling rapidly away into darkness. Drawing on <strong>Christian Metz's mirror theory</strong>, subjective framing forces the viewer to adopt Chris's terror and physical powerlessness regardless of their own background.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-purple-200">
+                            <span class="text-xs font-bold uppercase text-emerald-700 block mb-1">Applying Active Theory (Stuart Hall & Chandler)</span>
+                            <p class="text-slate-700 leading-relaxed">At the <em>Garden Party</em>, guests stare directly into the lens (<strong>Chandler's intra-diegetic gaze</strong>) while delivering microaggressions. Under <strong>Stuart Hall's Reception Theory</strong>, a Black spectator may adopt a <em>dominant reading</em> rooted in lived recognition, whereas a white liberal spectator is pushed into a <em>negotiated reading</em>—confronting their own potential complicity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional Revision Note Box -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-sm font-semibold text-slate-800">Your Theory Revision Notes (Choose 1 Passive & 1 Active theory and note how you would apply them in an essay):</label>
+                        <button type="button" onclick="toggleHint('hint-theory')" title="Show hint" class="w-6 h-6 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs flex items-center justify-center shrink-0 transition">?</button>
+                    </div>
+                    <div id="hint-theory" class="hidden bg-purple-50 border border-purple-200 rounded-lg p-2.5 text-xs text-slate-700">
+                        <strong>Hint:</strong> Link theory directly to a film technique—for example: <em>"Peele uses intimate handheld cinematography in the opening flat scene to encourage passive identification (Metz), before cold blue lighting on Rose invites active decoding (Hall)."</em>
+                    </div>
+                    <textarea data-save="rev_theory_notes" rows="4" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 text-sm" placeholder="Jot down your key revision points for Passive vs. Active spectatorship..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: ALIGNMENT VS ALLEGIANCE & IDEOLOGY ================= -->
+        <section id="step-3" class="lesson-step hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Alignment vs. Allegiance & Representation</h2>
+                <p class="text-slate-600 mb-6">Essential terminology for 20-mark character and spectatorship questions (Murray Smith's Structure of Sympathy).</p>
+
+                <!-- Alignment vs Allegiance Definitions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 block mb-1">Technical Access</span>
+                        <h3 class="font-serif-title text-xl font-bold text-slate-900 mb-2">Alignment</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Focuses on <strong>how the filmmaker gives us access</strong> to a character's physical actions, knowledge, and inner thoughts—constructed through POV shots, close-ups, shallow depth of field, and subjective sound.
+                        </p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-800 block mb-1">Moral & Emotional Evaluation</span>
+                        <h3 class="font-serif-title text-xl font-bold text-slate-900 mb-2">Allegiance</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Focuses on <strong>how we evaluate a character morally</strong> and feel sympathy or empathy for them. You can be technically <em>aligned</em> with a character without having moral <em>allegiance</em> to them!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Character Case Studies: Rose vs Chris (Slide 15 of Deck 04) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-950 text-white rounded-2xl p-6 border border-slate-800 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Character Essay Focus 1</span>
+                        <h3 class="font-serif-title text-xl font-bold">Rose Armitage: Subverted Alignment & Broken Allegiance</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                            <li><strong class="text-white">False Allegiance (Act 1):</strong> Rose acts as Chris's protector and ally (defending him against the police officer and her family), lulling spectators into trusting her.</li>
+                            <li><strong class="text-white">Alienation ("Where are the keys?"):</strong> Our trust snaps when she chillingly dangles the keys, and shatters completely in her bedroom as she eats dry Froot Loops listening to <em>"(I've Had) The Time of My Life"</em>.</li>
+                            <li><strong class="text-white">Denied Psychological Alignment:</strong> Even when we see Rose alone in her bedroom, Peele denies us her POV or internal thoughts—maintaining our moral break from her.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-950 text-white rounded-2xl p-6 border border-slate-800 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Character Essay Focus 2</span>
+                        <h3 class="font-serif-title text-xl font-bold">Chris Washington: Inhabiting a Perspective Different to Ourselves</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                            <li><strong class="text-white">Strict Subjective Alignment:</strong> Peele rarely shows the Armitages alone until late in the film, keeping spectators locked inside Chris's knowledge and anxiety.</li>
+                            <li><strong class="text-white">Ideology & Cathartic Defiance:</strong> Historically, Hollywood punished violent Black resistance unless it protected the status quo. Because Chris endures endless microaggressions in strategic silence (to avoid being labelled an "angry Black man"), his violent escape with the deer trophy feels vital and cathartic.</li>
+                            <li><strong class="text-white">No "White Saviour":</strong> Peele deliberately excluded any heroic white rescuer so Chris saves himself.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-sm font-semibold text-slate-800">Revision Prompt: How does Peele shift our Alignment and Allegiance during the "Where are the keys?" sequence (1:03:40 – 1:10:30)?</label>
+                        <button type="button" onclick="toggleHint('hint-align')" title="Show hint" class="w-6 h-6 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs flex items-center justify-center shrink-0 transition">?</button>
+                    </div>
+                    <div id="hint-align" class="hidden bg-purple-50 border border-purple-200 rounded-lg p-2.5 text-xs text-slate-700">
+                        <strong>Hint:</strong> Mention how the camera stays close to Chris's escalating panic as he packs his bags and discovers the photos of Rose's past victims, while Rose's shift from warm partner to cold, monotone manipulator ("You know I can't give you the keys, babe") completely destroys spectator allegiance.
+                    </div>
+                    <textarea data-save="rev_alignment_notes" rows="4" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 text-sm" placeholder="Practise using the terms 'alignment', 'allegiance', 'subjective', and 'dramatic irony'..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: CONTEXTS (SOCIAL, CULTURAL, POLITICAL, INSTITUTIONAL) ================= -->
+        <section id="step-4" class="lesson-step hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Core Contexts: Social, Cultural, Political & Institutional</h2>
+                <p class="text-slate-600 mb-6">Click through all 4 required Eduqas context pillars below to review the key facts and record how each context shaped Jordan Peele's filmmaking choices.</p>
+
+                <!-- 4 Context Pillar Tabs -->
+                <div class="flex flex-wrap gap-2 mb-6" id="contextTopicButtons">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Context Card -->
+                <div id="contextTopicDisplay" class="bg-slate-950 text-white rounded-2xl p-6 mb-6 shadow-md">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: EXAM WRITING & PETAL PRACTICE ================= -->
+        <section id="step-5" class="lesson-step hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Exam Writing Guide, Examiner Feedback & Practice</h2>
+                <p class="text-slate-600 mb-6">Use the PETAL framework and Examiner Feedback checklist below to plan and practise either a 10-mark Film Form question or a 20-mark Spectatorship/Character question.</p>
+
+                <!-- PETAL Framework & Examiner Feedback Rules -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- PETAL Guide -->
+                    <div class="bg-slate-950 text-white rounded-2xl p-6 border border-slate-800 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Paragraph Structure</span>
+                        <h3 class="font-serif-title text-xl font-bold">The PETAL Framework</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                            <li><strong class="text-purple-400">P — Point:</strong> Establish your main argument using key terms directly from the question.</li>
+                            <li><strong class="text-purple-400">E — Example:</strong> Pinpoint precise evidence from a named sequence (e.g., <em>Opening</em>, <em>Garden Party</em>, <em>Sunken Place</em>, <em>Keys</em>, <em>Closing</em>).</li>
+                            <li><strong class="text-purple-400">T — Technique:</strong> Identify micro film form terminology (<em>shallow depth of field, non-diegetic chant, shot-reverse-shot, low-key blue lighting</em>).</li>
+                            <li><strong class="text-purple-400">A — Analysis:</strong> Explain how form creates meaning, conveys ideology, and positions viewers. Use analytical verbs (<em>illustrates, subverts, disorients, positions</em>).</li>
+                            <li><strong class="text-purple-400">L — Link:</strong> Connect back to the question using connective terms (<em>therefore, thus, consequently</em>).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Examiner Feedback Rules -->
+                    <div class="bg-purple-50 rounded-2xl p-6 border border-purple-200 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-800">Examiner & Class Feedback Rules</span>
+                        <h3 class="font-serif-title text-xl font-bold text-slate-900">How to Hit Top-Band Marks</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                            <li>✅ <strong>Answer the question directly</strong> from your very first sentence.</li>
+                            <li>✅ <strong>Suggest, don't state:</strong> Discuss what Peele <em>"could have"</em> or <em>"may have"</em> intended rather than claiming interpretations as absolute fact.</li>
+                            <li>✅ <strong>Explore evidence cinematically:</strong> Analyse <em>how</em> shots, sound, and editing are constructed rather than retelling the plot.</li>
+                            <li>✅ <strong>Embed spectatorship & context:</strong> Weave active/passive positioning and post-racial/BLM contexts into your analysis.</li>
+                            <li class="bg-rose-100 text-rose-900 p-2.5 rounded-xl border border-rose-200 font-semibold">
+                                🚫 <strong>Banned Vague Words:</strong> Avoid generic words like <em>"tension"</em>, <em>"suspense"</em>, or <em>"spooky"</em>—describe the exact emotion or effect instead (e.g., <em>claustrophobic dread, psychological paralysis, disorienting unease</em>).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Exam Question Selector -->
+                <div class="mb-4">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Choose an Exam Question to Practise:</label>
+                    <select id="examQuestionSelect" onchange="updateExamPrompt(this.value)" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-semibold text-sm text-slate-900 focus:ring-2 focus:ring-purple-500">
+                        <option value="q20_spectators">20-Marker: ‘Spectators can be both active and passive when viewing a film’. Discuss this statement in relation to at least one key sequence from the film you have studied. [20]</option>
+                        <option value="q20_align">20-Marker: ‘Films have the power to align us with characters who are very different to ourselves.’ Explore this statement with reference to one character from the film you have studied. [20]</option>
+                        <option value="q10_mise">10-Marker: Examine how the use of mise-en-scène creates meaning for the spectator in one or two key sequences from your chosen film. [10]</option>
+                        <option value="q10_music">10-Marker: Examine how music is used to create meaning in the film you have studied. Refer to at least one key sequence. [10]</option>
+                    </select>
+                </div>
+
+                <div id="activeExamPromptBox" class="bg-slate-950 text-white p-5 rounded-2xl mb-6 border-l-4 border-purple-500 shadow">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <label class="block text-sm font-bold text-slate-800">Draft your PETAL paragraph(s) or full practice essay below:</label>
+                            <button type="button" onclick="toggleHint('hint-exam')" title="Show hint" class="w-6 h-6 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs flex items-center justify-center shrink-0 transition">?</button>
+                        </div>
+                        <span id="wordCount" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 words</span>
+                    </div>
+                    <div id="hint-exam" class="hidden bg-purple-50 border border-purple-200 rounded-lg p-3 text-xs text-slate-700">
+                        <strong>Quick Structure Check:</strong><br>
+                        • <strong>10-Marker:</strong> Focus tightly on the single named element (mise-en-scène OR music) across 1–2 key sequences (aim for ~250–350 words).<br>
+                        • <strong>20-Marker:</strong> Include a brief thesis introduction, 3–4 detailed PETAL paragraphs analysing micro film form, spectator response (active/passive or alignment/allegiance), and context (aim for ~500–700 words).
+                    </div>
+                    <textarea id="examEssay" data-save="rev_exam_essay" rows="11" class="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 text-sm leading-relaxed" placeholder="Write your practice response here..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="mt-8 flex items-center justify-between pt-4 border-t border-slate-200">
+            <button id="prevBtn" onclick="changeStep(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                ← Previous Section
+            </button>
+            <button id="nextBtn" onclick="changeStep(1)" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 shadow transition">
+                Next Section →
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // 6 Revision Sections (All Freely Accessible)
+        const steps = [
+            { title: "1. Key Scenes & Cast" },
+            { title: "2. Film Form & Symbols" },
+            { title: "3. Spectatorship Theories" },
+            { title: "4. Alignment & Allegiance" },
+            { title: "5. Core Contexts" },
+            { title: "6. Exam Practice" }
+        ];
+
+        // 6 Key Sequences for Analysis (from Deck 02 & Eduqas Factsheet)
+        const keySequences = [
+            {
+                id: "ksa_opening",
+                title: "1. Opening Sequence",
+                time: "00:00 – 03:54",
+                focus: "Mise-en-scène • Cinematography • Sound • Editing",
+                summary: "Andre Hayworth walks lost through a quiet, affluent white suburb at night before being abducted into a white sports car to the upbeat 1930s track 'Run Rabbit Run', followed by Childish Gambino's 'Redbone' ('Stay Woke') over Chris's black-and-white street photography.",
+                keyPoints: [
+                    "Long tracking shot follows Andre in an alien, sterile suburban space.",
+                    "Juxtaposition of joyful vintage music ('Run Rabbit Run') with violent abduction creates disturbing irony.",
+                    "Childish Gambino's 'Stay Woke' acts as a political warning (BLM) and narrative plea to Chris.",
+                    "Chris's photographs establish his artistic autonomy and clear vision before entering the Armitages' world."
+                ]
+            },
+            {
+                id: "ksa_arrival",
+                title: "2. Arriving at the Armitages",
+                time: "05:18 – 14:50",
+                focus: "Mise-en-scène • Cinematography • Sound • Editing",
+                summary: "Chris and Rose arrive at the sprawling, pillar-fronted Armitage estate. Dean gives Chris an uncomfortable tour, boasting he 'would have voted for Obama a third time', while Walter and Georgina behave strangely.",
+                keyPoints: [
+                    "Estate architecture resembles an antebellum Southern plantation, complete with Black domestic staff.",
+                    "Handheld, naturalistic framing in Act 1 lulls spectators into passive trust of Rose.",
+                    "Strained dialogue and awkward compliments establish the satire of 'post-racial' white liberalism.",
+                    "Unsettling lingering shots on Walter and Georgina hint at psychological entrapment."
+                ]
+            },
+            {
+                id: "ksa_sunken",
+                title: "3. The Sunken Place (Hypnosis)",
+                time: "27:34 – 37:21",
+                focus: "Sound • Cinematography • Editing • Performance",
+                summary: "Unable to sleep after Walter sprints past him, Chris returns inside where Missy hypnotises him using her teacup and silver spoon, plunging his consciousness into The Sunken Place.",
+                keyPoints: [
+                    "Amplified diegetic clinking of the spoon against porcelain isolates the weaponised domestic prop.",
+                    "Extreme close-up on Daniel Kaluuya's tear-streaked, paralysed face captures internal terror.",
+                    "High-angle tracking shot pulls away as Chris falls into darkness, shifting to screeching string dissonance and then deep bass silence.",
+                    "Silence symbolises the stripping of Black voice, agency, and bodily autonomy."
+                ]
+            },
+            {
+                id: "ksa_party",
+                title: "4. The Garden Party",
+                time: "42:17 – 46:23",
+                focus: "Cinematography • Editing • Mise-en-scène • Sound",
+                summary: "Wealthy white guests arrive in black cars for the annual gathering. Guests fetishise Chris's physique, Rose urges him to 'smile', and Chris meets Andre/Logan—until Chris's camera flash triggers Andre to scream 'Get out!'",
+                keyPoints: [
+                    "Procession of rich white guests in black cars foreshadows the commodification of Black bodies.",
+                    "Medium shots isolate Chris centrally in a sea of white faces; intra-diegetic stares directly into the lens implicate the viewer.",
+                    "Shot-reverse-shot contrasts Chris's polite smile with microaggressions ('Black is in fashion', feeling his bicep).",
+                    "Chris's camera flash momentarily shatters the Coagula hypnosis, revealing Andre's trapped consciousness."
+                ]
+            },
+            {
+                id: "ksa_keys",
+                title: "5. 'Where Are the Keys?'",
+                time: "1:03:40 – 1:10:30",
+                focus: "Editing • Performance • Mise-en-scène • Sound",
+                summary: "Desperate to leave, Chris packs his bags while Rose pretends to search for her car keys. Chris discovers a box of photos showing Rose with previous Black victims (including Walter and Georgina), and Rose reveals her true nature.",
+                keyPoints: [
+                    "Cross-cutting between Chris discovering the photos and Rose downstairs escalates dread.",
+                    "Allison Williams's vocal shift from warm girlfriend to cold, monotone manipulator ('You know I can't give you the keys, babe') shatters spectator allegiance.",
+                    "Lingering shots and deep sinister strings lock the spectator inside Chris's entrapment.",
+                    "Jeremy blocks the doorway, framing Chris as cornered prey."
+                ]
+            },
+            {
+                id: "ksa_closing",
+                title: "6. Closing Sequence & Escape",
+                time: "1:32:50 – 1:40:40",
+                focus: "Ideology • Mise-en-scène • Spectatorship • Sound",
+                summary: "Chris plugs his ears with cotton from the armchair, escapes using the mounted deer trophy, defeats the Armitage family, and is confronted on the road by flashing red-and-blue lights—revealed to be Rod in a TSA car.",
+                keyPoints: [
+                    "Using cotton from the chair to block Missy's hypnosis turns a symbol of slavery into a tool of liberation.",
+                    "Re-appropriating the deer head trophy transforms Chris from hunted victim into active survivor.",
+                    "Flashing police lights trigger immediate dread due to real-world US racial profiling, subverted when Rod steps out.",
+                    "Theatrical ending provides cathartic triumph compared to Peele's bleak alternate arrest ending."
+                ]
+            }
+        ];
+
+        // Module 2: Film Form Revision Table Rows
+        const tableRows = [
+            {
+                id: "tbl_1",
+                name: "Teacup & Silver Spoon (Mise-en-scène / Sound)",
+                hint: "Contrast polite middle-class domesticity with the colonial history of the tea trade and Missy's psychological control."
+            },
+            {
+                id: "tbl_2",
+                name: "Chris's Camera & Flash (Cinematography / Props)",
+                hint: "Chris's photography represents artistic autonomy, while the flash temporarily breaks the Coagula hypnosis."
+            },
+            {
+                id: "tbl_3",
+                name: "Shot-Reverse-Shot & Cutaways (Editing)",
+                hint: "Contrasts Chris's polite code-switching with cutaways to guests' silent stares, creating dramatic irony."
+            },
+            {
+                id: "tbl_4",
+                name: "'Sikiliza Kwa Wahenga' & The Sunken Place (Sound)",
+                hint: "Swahili chant ('Listen to the ancestors') acts as a spiritual warning; Sunken Place silence symbolises silenced Black agency."
+            },
+            {
+                id: "tbl_5",
+                name: "Plantation Manor & 'Bingo' Auction (Aesthetics)",
+                hint: "White pillars, Black domestic workers, and silent bidding mirror the transatlantic slave trade."
+            },
+            {
+                id: "tbl_6",
+                name: "Cotton & The Deer Trophy Escape (Mise-en-scène / Ideology)",
+                hint: "Chris re-appropriates symbols of slavery (cotton) and victimhood (deer trophy) to achieve cathartic liberation."
+            }
+        ];
+
+        // Module 5: 4 Core Context Pillars (From Deck 05, 05a & Eduqas Factsheet)
+        const contextTopics = [
+            {
+                id: "social",
+                title: "Social Context",
+                subtitle: "Black Lives Matter & 'Stay Woke'",
+                factFile: "In the early 2010s, the phrase 'Stay Woke' became closely associated with the Black Lives Matter movement, signalling consciousness of racial prejudice and discrimination. In 2014, it was specifically used to raise awareness of police shootings of unarmed African Americans. Get Out opens with Childish Gambino's track 'Redbone' ('Stay woke'), carrying a dual meaning: a real-world political warning and a narrative plea urging Chris to stay alert to hidden dangers.",
+                prompts: [
+                    "How does the opening music track ('Stay Woke') connect to the Black Lives Matter movement?",
+                    "How do real-world anxieties around US policing heighten the spectator's fear during the opening abduction and the closing red-and-blue flashing lights?",
+                    "Why does Chris feel forced to 'code-switch' and remain polite around the Armitages?"
+                ]
+            },
+            {
+                id: "cultural",
+                title: "Cultural Context",
+                subtitle: "Social Horror Tradition (Rosemary's Baby & The Stepford Wives)",
+                factFile: "Jordan Peele has cited classic social horror/thriller films such as Roman Polanski's Rosemary's Baby (1968) and Bryan Forbes's The Stepford Wives (1975) as major inspirations. Both films used horror tropes to critique patriarchal control over women's bodies. Notably, in The Stepford Wives, an independent female photographer discovers her suburban community plans to replace her with a compliant robot—a direct parallel to Chris's role as a photographer targeted by the Coagula community.",
+                prompts: [
+                    "What parallels exist between Chris Washington and the protagonist of The Stepford Wives?",
+                    "How does Peele adapt 1970s feminist social horror conventions to examine race in modern America?",
+                    "Why did Peele coin the hybrid term 'Social Thriller' to describe Get Out?"
+                ]
+            },
+            {
+                id: "political",
+                title: "Political Context",
+                subtitle: "Barack Obama & The Myth of 'Post-Racial' America",
+                factFile: "Following Barack Obama's election as America's first Black president (2008), many white liberal commentators claimed the US had entered a 'post-racial' society where systemic racism had ended. Peele stated one of his key inspirations was 'the sentiment that... there was now an advantage to being Black in this culture.' Through Dean Armitage ('I would have voted for Obama a third time') and the party guests, Peele exposes how liberal fetishisation is just as dehumanising as overt racism.",
+                prompts: [
+                    "How does Dean Armitage's comment about Barack Obama satirise white liberal 'post-racial' attitudes?",
+                    "Why did Peele deliberately make his villains wealthy, educated liberals rather than overt neo-Nazis?",
+                    "How does the Coagula auction illustrate the commodification of Black culture and bodies?"
+                ]
+            },
+            {
+                id: "institutional",
+                title: "Institutional Context",
+                subtitle: "Blumhouse Productions, Budget & Box Office Impact",
+                factFile: "Produced by Jason Blum's Blumhouse Productions on a modest $4.5 million budget, Get Out grossed $176 million in the USA and $79.4 million internationally ($255.4 million worldwide)—making it the 10th most commercially successful film of 2017. It became the highest-grossing debut film based on an original screenplay, and Jordan Peele became the first African American writer to win the Academy Award for Best Original Screenplay (2018).",
+                prompts: [
+                    "How did Blumhouse's low-budget model ($4.5m) allow Jordan Peele to maintain creative and ideological control?",
+                    "How did Get Out's massive $255m global box office disprove Hollywood assumptions about films led by Black creatives?",
+                    "Why was winning Best Original Screenplay at the 2018 Oscars historically significant?"
+                ]
+            }
+        ];
+
+        const examPrompts = {
+            q20_spectators: {
+                text: "‘Spectators can be both active and passive when viewing a film’. Discuss this statement in relation to at least one key sequence from the film you have studied. [20 Marks]",
+                bullets: [
+                    "Spectator involvement with the narrative",
+                    "Spectator engagement with key characters"
+                ]
+            },
+            q20_align: {
+                text: "‘Films have the power to align us with characters who are very different to ourselves.’ Explore this statement with reference to one character from the film you have studied. [20 Marks]",
+                bullets: [
+                    "Consider the use of film form (cinematography, sound, mise-en-scène and editing)",
+                    "Consider the emotional and/or intellectual impact on the spectator"
+                ]
+            },
+            q10_mise: {
+                text: "Examine how the use of mise-en-scène creates meaning for the spectator in one or two key sequences from your chosen film. [10 Marks]",
+                bullets: [
+                    "Consider colour, costume, location, symbolic props, and character blocking",
+                    "Analyse what conclusions the spectator draws from these visual choices"
+                ]
+            },
+            q10_music: {
+                text: "Examine how music is used to create meaning in the film you have studied. Refer to at least one key sequence. [10 Marks]",
+                bullets: [
+                    "Focus specifically on music ('Sikiliza Kwa Wahenga', 'Run Rabbit Run', 'Redbone', non-diegetic strings)",
+                    "Analyse instrumentation, rhythm, and how music links to themes and spectator positioning"
+                ]
+            }
+        };
+
+        let currentStep = 0;
+        let currentKsaIndex = 0;
+        let currentContextTopic = 0;
+
+        // Initialize UI on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            renderNav();
+            renderKsaSection();
+            renderTable();
+            renderContextTopics();
+            updateExamPrompt("q20_spectators");
+            loadSavedData();
+            updateNavigation();
+        });
+
+        function toggleHint(hintId) {
+            const el = document.getElementById(hintId);
+            if (el) el.classList.toggle("hidden");
+        }
+
+        function saveStudentName(val) {
+            localStorage.setItem("go_rev_student_name", val);
+        }
+
+        // Top Navigation (All Sections Unlocked)
+        function renderNav() {
+            const nav = document.getElementById("navTabs");
+            nav.innerHTML = steps.map((s, idx) => `
+                <button onclick="goToStep(${idx})" id="tab-${idx}"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                        idx === currentStep 
+                            ? 'bg-purple-600 text-white shadow' 
+                            : 'text-slate-200 hover:bg-slate-800'
+                    }">
+                    ${s.title}
+                </button>
+            `).join("");
+        }
+
+        // Module 1: Key Scenes Selector & Notes
+        function renderKsaSection() {
+            const grid = document.getElementById("ksaButtonsGrid");
+            grid.innerHTML = keySequences.map((seq, idx) => `
+                <button type="button" onclick="selectKsa(${idx})"
+                    class="text-left p-3.5 rounded-xl border transition ${
+                        idx === currentKsaIndex
+                            ? 'bg-purple-600 border-purple-600 text-white shadow-sm'
+                            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-purple-400 hover:bg-purple-50/40'
+                    }">
+                    <span class="block text-xs font-bold uppercase tracking-wider ${idx === currentKsaIndex ? 'text-purple-200' : 'text-purple-700'}">${seq.time}</span>
+                    <span class="font-bold text-sm block mt-0.5">${seq.title}</span>
+                </button>
+            `).join("");
+
+            const seq = keySequences[currentKsaIndex];
+            const card = document.getElementById("ksaDisplayCard");
+            card.innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="lg:w-1/2 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-purple-600 text-white font-bold text-xs">${seq.time}</span>
+                            <span class="text-xs font-semibold text-purple-300">${seq.focus}</span>
+                        </div>
+                        <h3 class="font-serif-title text-2xl font-bold text-white">${seq.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${seq.summary}</p>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-bold uppercase text-purple-400 block mb-2">Key Analytical Takeaways:</span>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-200 space-y-1.5">
+                                ${seq.keyPoints.map(pt => `<li>${pt}</li>`).join("")}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 flex flex-col">
+                        <label class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-2">Your KSA Notes for "${seq.title}" (Mise-en-scène, Cinematography, Sound, Editing):</label>
+                        <textarea oninput="saveKsaNote('${seq.id}', this.value)" rows="9"
+                            class="w-full flex-grow p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-400 text-sm focus:ring-2 focus:ring-purple-400"
+                            placeholder="Add your specific shot details, timestamps, and spectator effects for this sequence...">${localStorage.getItem('go_ksa_' + seq.id) || ''}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectKsa(idx) {
+            currentKsaIndex = idx;
+            renderKsaSection();
+        }
+
+        function saveKsaNote(seqId, val) {
+            localStorage.setItem('go_ksa_' + seqId, val);
+        }
+
+        // Module 2: Film Form Table
+        function renderTable() {
+            const tbody = document.getElementById("applicationTableBody");
+            tbody.innerHTML = tableRows.map(row => `
+                <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-semibold text-slate-800 align-top">
+                        <div class="flex items-start justify-between gap-1.5">
+                            <span>${row.name}</span>
+                            <button type="button" onclick="toggleHint('hint-${row.id}')" title="Show hint" class="w-5 h-5 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-[11px] flex items-center justify-center shrink-0 transition">?</button>
+                        </div>
+                        <div id="hint-${row.id}" class="hidden mt-2 bg-purple-50 border border-purple-200 rounded-lg p-2 text-[11px] font-normal text-slate-700 leading-snug">
+                            <strong>Revision Note:</strong> ${row.hint}
+                        </div>
+                    </td>
+                    <td class="p-3 align-top">
+                        <textarea data-save="${row.id}_desc" rows="3" class="w-full p-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-purple-500" placeholder="Note key sequence & film technique..."></textarea>
+                    </td>
+                    <td class="p-3 align-top">
+                        <textarea data-save="${row.id}_app" rows="3" class="w-full p-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-purple-500" placeholder="Note symbolic meaning & spectator response..."></textarea>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        // Module 5: Context Pillars
+        function renderContextTopics() {
+            const btnContainer = document.getElementById("contextTopicButtons");
+            btnContainer.innerHTML = contextTopics.map((t, idx) => `
+                <button onclick="selectContextTopic(${idx})"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${idx === currentContextTopic ? 'bg-purple-600 text-white border-purple-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+                    ${t.title}
+                </button>
+            `).join("");
+
+            const topic = contextTopics[currentContextTopic];
+            const display = document.getElementById("contextTopicDisplay");
+            display.innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="lg:w-1/2 space-y-3">
+                        <span class="text-xs uppercase tracking-widest text-purple-400 font-bold">${topic.subtitle}</span>
+                        <h3 class="font-serif-title text-2xl font-bold text-white">${topic.title}</h3>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            <p class="text-xs font-semibold text-purple-300 uppercase mb-1">Revision Fact File:</p>
+                            <p class="text-sm text-slate-200 leading-relaxed">${topic.factFile}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase mb-1">Revision Prompts to Consider:</p>
+                            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1">
+                                ${topic.prompts.map(p => `<li>${p}</li>`).join("")}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 flex flex-col">
+                        <label class="text-xs font-semibold text-purple-400 uppercase mb-2">Your Revision Notes for "${topic.title}":</label>
+                        <textarea oninput="saveContextNote('${topic.id}', this.value)" rows="9" 
+                            class="w-full flex-grow p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-400 text-sm focus:ring-2 focus:ring-purple-400" 
+                            placeholder="Summarise key facts and how this context influences Peele's filmmaking...">${localStorage.getItem('go_ctx_' + topic.id) || ''}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectContextTopic(idx) {
+            currentContextTopic = idx;
+            renderContextTopics();
+        }
+
+        function saveContextNote(topicId, val) {
+            localStorage.setItem('go_ctx_' + topicId, val);
+        }
+
+        // Module 6: Exam Prompt Switcher
+        function updateExamPrompt(key) {
+            localStorage.setItem("go_selected_exam_q", key);
+            const prompt = examPrompts[key] || examPrompts.q20_spectators;
+            const box = document.getElementById("activeExamPromptBox");
+            box.innerHTML = `
+                <p class="font-serif-title text-base sm:text-lg leading-relaxed mb-3">${prompt.text}</p>
+                <p class="text-xs text-slate-300 mb-1.5">In your answer, you may consider:</p>
+                <ul class="list-disc list-inside text-purple-300 text-xs sm:text-sm space-y-1">
+                    ${prompt.bullets.map(b => `<li>${b}</li>`).join("")}
+                </ul>
+            `;
+        }
+
+        // Step Navigation Logic (Freely Browsable)
+        function goToStep(index) {
+            document.querySelectorAll(".lesson-step").forEach((sec, idx) => {
+                sec.classList.toggle("hidden", idx !== index);
+            });
+            currentStep = index;
+            updateNavigation();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function changeStep(delta) {
+            const next = currentStep + delta;
+            if (next >= 0 && next < steps.length) {
+                goToStep(next);
+            }
+        }
+
+        function updateNavigation() {
+            renderNav();
+            document.getElementById("prevBtn").disabled = currentStep === 0;
+            const nextBtn = document.getElementById("nextBtn");
+
+            if (currentStep === steps.length - 1) {
+                nextBtn.textContent = "Download Revision PDF 📥";
+                nextBtn.className = "px-6 py-2.5 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-500 shadow transition";
+                nextBtn.onclick = downloadPDF;
+            } else {
+                nextBtn.textContent = "Next Section →";
+                nextBtn.className = "px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 shadow transition";
+                nextBtn.onclick = () => changeStep(1);
+            }
+        }
+
+        // Auto-save & Load Logic
+        function loadSavedData() {
+            const savedName = localStorage.getItem("go_rev_student_name");
+            if (savedName) document.getElementById("studentNameInput").value = savedName;
+
+            const savedQ = localStorage.getItem("go_selected_exam_q");
+            if (savedQ && examPrompts[savedQ]) {
+                document.getElementById("examQuestionSelect").value = savedQ;
+                updateExamPrompt(savedQ);
+            }
+
+            document.querySelectorAll("[data-save]").forEach(el => {
+                const key = "go_" + el.getAttribute("data-save");
+                const saved = localStorage.getItem(key);
+                if (saved) el.value = saved;
+
+                el.addEventListener("input", () => {
+                    localStorage.setItem(key, el.value);
+                    if (el.id === "examEssay") updateWordCount();
+                });
+            });
+
+            updateWordCount();
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById("examEssay").value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            document.getElementById("wordCount").textContent = `${count} word${count === 1 ? '' : 's'}`;
+        }
+
+        // Multi-Page PDF Export using jsPDF
+        function downloadPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast("PDF generator is still loading—please try again in a second.");
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: "mm", format: "a4" });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 15;
+            const maxLineWidth = pageWidth - margin * 2;
+            const studentName = (document.getElementById("studentNameInput").value || "").trim();
+            let y = 20;
+
+            function checkPageBreak(neededHeight) {
+                if (y + neededHeight > pageHeight - 18) {
+                    doc.addPage();
+                    y = 20;
+                }
+            }
+
+            function addSectionBanner(title) {
+                checkPageBreak(14);
+                doc.setFillColor(15, 23, 42);
+                doc.roundedRect(margin, y, maxLineWidth, 8, 1.5, 1.5, "F");
+                doc.setTextColor(192, 132, 252);
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(10.5);
+                doc.text(title, margin + 3, y + 5.5);
+                y += 12;
+                doc.setTextColor(15, 23, 42);
+            }
+
+            function addQA(label, answer) {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9.5);
+                doc.setTextColor(30, 41, 59);
+                const labelLines = doc.splitTextToSize(label, maxLineWidth);
+                checkPageBreak(labelLines.length * 4.5 + 8);
+                doc.text(labelLines, margin, y);
+                y += labelLines.length * 4.5 + 1;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(9.5);
+                doc.setTextColor(51, 65, 85);
+                const ansText = (answer && answer.trim()) ? answer.trim() : "[No notes added yet]";
+                const ansLines = doc.splitTextToSize(ansText, maxLineWidth - 4);
+                checkPageBreak(ansLines.length * 4.5 + 5);
+                doc.text(ansLines, margin + 2, y);
+                y += ansLines.length * 4.5 + 5;
+            }
+
+            // Document Header Banner
+            doc.setFillColor(15, 23, 42);
+            doc.rect(0, 0, pageWidth, 28, "F");
+            doc.setTextColor(192, 132, 252);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(15);
+            doc.text("Get Out (2017): A Level Film Studies Revision Notes", margin, 12);
+
+            doc.setTextColor(226, 232, 240);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9.5);
+            doc.text(`${studentName ? "Student: " + studentName + "   |   " : ""}Date: ${new Date().toLocaleDateString("en-GB")}`, margin, 21);
+            y = 36;
+
+            // Section 1: KSA Notes
+            addSectionBanner("1. KEY SCENE ANALYSIS (KSA) NOTES");
+            keySequences.forEach(seq => {
+                const note = localStorage.getItem(`go_ksa_${seq.id}`);
+                if (note && note.trim()) {
+                    addQA(`${seq.title} (${seq.time}):`, note);
+                }
+            });
+            if (!keySequences.some(s => (localStorage.getItem(`go_ksa_${s.id}`) || "").trim())) {
+                addQA("Key Scene Analysis:", "[No sequence notes added yet]");
+            }
+
+            // Section 2: Film Form Table
+            addSectionBanner("2. FILM FORM & SYMBOLISM SUMMARY");
+            tableRows.forEach(row => {
+                const desc = localStorage.getItem(`go_${row.id}_desc`) || "";
+                const app = localStorage.getItem(`go_${row.id}_app`) || "";
+                if (desc.trim() || app.trim()) {
+                    addQA(row.name, `Sequence & Technique: ${desc || "N/A"}\nMeaning & Spectator Effect: ${app || "N/A"}`);
+                }
+            });
+
+            // Section 3 & 4: Spectatorship & Alignment
+            addSectionBanner("3. SPECTATORSHIP THEORIES & ALIGNMENT VS. ALLEGIANCE");
+            addQA("Passive & Active Spectatorship Notes:", localStorage.getItem("go_rev_theory_notes"));
+            addQA("Alignment & Allegiance ('Where Are the Keys?' Sequence):", localStorage.getItem("go_rev_alignment_notes"));
+
+            // Section 5: Contexts
+            addSectionBanner("4. CORE CONTEXTS (SOCIAL, CULTURAL, POLITICAL, INSTITUTIONAL)");
+            contextTopics.forEach(t => {
+                const note = localStorage.getItem(`go_ctx_${t.id}`);
+                if (note && note.trim()) {
+                    addQA(`${t.title} — ${t.subtitle}:`, note);
+                }
+            });
+
+            // Section 6: Exam Practice
+            addSectionBanner("5. EXAM PRACTICE RESPONSE");
+            const selectedQKey = localStorage.getItem("go_selected_exam_q") || "q20_spectators";
+            const selectedQText = examPrompts[selectedQKey]?.text || examPrompts.q20_spectators.text;
+            addQA(selectedQText, localStorage.getItem("go_rev_exam_essay"));
+
+            // Page Numbers Footer
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(148, 163, 184);
+                doc.text(`Get Out Revision Hub ${studentName ? "• " + studentName : ""}`, margin, pageHeight - 8);
+                doc.text(`Page ${p} of ${totalPages}`, pageWidth - margin - 18, pageHeight - 8);
+            }
+
+            const safeName = studentName ? "_" + studentName.replace(/[^a-z0-9_-]/gi, "_") : "";
+            doc.save(`Get_Out_Revision_Notes${safeName}.pdf`);
+            showToast("Revision PDF downloaded!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
